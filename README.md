@@ -5,9 +5,19 @@ Basic usage: `!checklight` with a token selected
  
 [Documentation](https://app.roll20.net/forum/post/11312893)
 
+## Who can use it
+
+GM only by default. `!checklight --dmOnly` toggles whether players may use it too; only a GM can change the setting, and it is remembered between sessions. Players are whispered the result for their own selected tokens.
+
+## Requirements
+
+[Path Math](https://github.com/Roll20/roll20-api-scripts/tree/master/PathMath) v1.7 or later. One-click installs pull it in automatically.
+
+Works on both the classic tabletop (`path` walls) and Jumpgate (`pathv2` walls).
+
 ## From other scripts
 
-`checkLightLevel.litBy(tokenOrId)`
+`checkLightLevel.isLitBy(tokenOrId)`
 Returns a LitBy object:
 
 ```
