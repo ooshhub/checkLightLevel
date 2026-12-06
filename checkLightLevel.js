@@ -147,12 +147,32 @@ const checkLightLevel = (() => { //eslint-disable-line no-unused-vars
     .filter(path => path.get('barrierType') !== 'transparent');
 
   /**
-   * Check for LOS blocking walls between token and light source
+   * Doors are their own object type, not paths. A closed door blocks light and an open one does not.
+   * Windows are a third type: they stop movement but let light through, so they are never read.
+   * @param {object} page map page object
+   * @returns {object[]} closed door objects on the page
+   */
+  const getClosedDoors = (page) => findObjs({ type: 'door', pageid: page.id })
+    .filter(door => !door.get('isOpen'));
+
+  /**
+   * A door's own y runs the opposite way to every other object's, so it is negated here.
+   * Its two handles are offsets from that point, in ordinary page coordinates.
+   * @param {object} door door object
+   * @returns {Array[]} the door as one segment, in the form PathMath uses
+   */
+  const getDoorSegment = (door) => {
+    const x = door.get('x'), y = door.get('y'), { handle0, handle1 } = door.get('path');
+    return [[x + handle0.x, handle0.y - y, 1], [x + handle1.x, handle1.y - y, 1]];
+  }
+
+  /**
+   * Check for LOS blocking walls and closed doors between token and light source
    * @param {object} token1 token object
    * @param {object} token2 token object
    * @param {number} range pixel range
    * @param {object} page map page object
-   * @returns {null|object} returns null if no LOS block, or first path object which blocks the light source
+   * @returns {null|object} returns null if no LOS block, or the first wall or door which blocks the light source
    */
   const checkLineOfSight = (token1, token2, range, page) => {
     const pos1 = { x: parseInt(token1.get('left')), y: parseInt(token1.get('top')) },
@@ -172,6 +192,12 @@ const checkLightLevel = (() => { //eslint-disable-line no-unused-vars
           debug.info(`Found intersect, skipping light source`, wall);
           return wall;
         }
+      }
+    }
+    for (const door of getClosedDoors(page)) {
+      if (PathMath.segmentIntersection(getDoorSegment(door), losSegment)) {
+        debug.info(`Found closed door in the way, skipping light source`, door);
+        return door;
       }
     }
     return null;
