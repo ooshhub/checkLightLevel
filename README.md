@@ -82,10 +82,13 @@ It returns the total light level of the first selected token as a number from 0 
 
 ## Changelog
 
+### 0.6.1
+
+- Closed doors and shuttered windows now block light. Open doors, and windows without shutters, let it through.
+
 ### 0.6.0
 
 - Walls on Jumpgate (`pathv2` objects) now block light. Requires Path Math 1.7 or later.
-- Closed doors and shuttered windows now block light. Open doors, and windows without shutters, let it through.
 - Rotated, scaled and curved walls on the classic tabletop are now handled.
 - Fixed one-way walls blocking light from both sides for some drawing directions.
 - Fixed a crash when something other than a token was selected.

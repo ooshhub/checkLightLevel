@@ -6,7 +6,7 @@ API_Meta.checkLightLevel = { offset: Number.MAX_SAFE_INTEGER, lineCount: -1 };
 const checkLightLevel = (() => { //eslint-disable-line no-unused-vars
 
   const scriptName = 'checkLightLevel',
-    scriptVersion = '0.6.0',
+    scriptVersion = '0.6.1',
     minimumPathMathVersion = 1.7,  // first PathMath release that can read pathv2 objects
     wallObjectTypes = ['path', 'pathv2'],
     debugLogging = false,
