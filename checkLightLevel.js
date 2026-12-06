@@ -156,14 +156,15 @@ const checkLightLevel = (() => { //eslint-disable-line no-unused-vars
     .filter(door => !door.get('isOpen'));
 
   /**
-   * A door's own y runs the opposite way to every other object's, so it is negated here.
-   * Its two handles are offsets from that point, in ordinary page coordinates.
+   * A door's y axis points up, the opposite way to every other object's. That holds for its own y
+   * and for the y offsets of its two handles, so both are negated to give page coordinates.
+   * Negating only the door's own y mirrors a diagonal door about its centre.
    * @param {object} door door object
    * @returns {Array[]} the door as one segment, in the form PathMath uses
    */
   const getDoorSegment = (door) => {
     const x = door.get('x'), y = door.get('y'), { handle0, handle1 } = door.get('path');
-    return [[x + handle0.x, handle0.y - y, 1], [x + handle1.x, handle1.y - y, 1]];
+    return [handle0, handle1].map(handle => [x + handle.x, -(y + handle.y), 1]);
   }
 
   /**
